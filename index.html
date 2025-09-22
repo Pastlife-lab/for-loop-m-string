@@ -6,7 +6,67 @@
     <title>loop m string</title>
 </head>
 <body>
-    
+    <h2>Skriv inn en tekst</h2>
+    <input type="text" id="userText" placeholder="text input" size="40">
 
+    <br><br>
+    <button onclick="tellVokaler()">Tell vokaler</button>
+    <button onclick="reverserText()">Reverser tekst</button>
+
+    <h3>Resultat:</h3>
+    <div id="letters">Her vises vokaltelling</div>
+    <div id="reversed">Her vises reversert tekst</div>
+
+<script>
+        
+        function tellVokaler() {
+            let text = document.getElementById("userText").value;
+
+            let aCounter = 0, eCounter = 0, iCounter = 0, oCounter = 0;
+            let uCounter = 0, yCounter = 0, æCounter = 0, øCounter = 0, åCounter = 0;
+
+
+            for (let i = 0; i < text.length; i++) {
+                let letters = text[i];
+                if (letters === 'a') aCounter++;
+                else if (letters === 'e') eCounter++;
+                else if (letters === 'i') iCounter++;
+                else if (letters === 'o') oCounter++;
+                else if (letters === 'u') uCounter++;
+                else if (letters === 'y') yCounter++;
+                else if (letters === 'æ') æCounter++;
+                else if (letters === 'ø') øCounter++;
+                else if (letters === 'å') åCounter++;
+            }
+
+            
+            let output = `
+                a: ${aCounter}<br>
+                e: ${eCounter}<br>
+                i: ${iCounter}<br> 
+                o: ${oCounter}<br>
+                u: ${uCounter}<br>
+                y: ${yCounter}<br>
+                æ: ${æCounter}<br>
+                ø: ${øCounter}<br>
+                å: ${åCounter}<br>
+                <b>Totalt:</b> ${aCounter + eCounter + iCounter + oCounter + uCounter + yCounter + æCounter + øCounter + åCounter}
+            `;
+
+            document.getElementById("letters").innerHTML = output;
+}
+
+        // Funksjon for å reversere tekst
+        function reverserText() {
+            let text = document.getElementById("userText").value;
+            let reversert = "";
+
+            for (let i = text.length - 1; i >= 0; i--) {
+                reversert += text[i];
+            }
+
+            document.getElementById("reversed").innerHTML = "<b>Reversert text:</b> " + reversert;
+        }
+</script>
 </body>
 </html>
