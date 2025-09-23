@@ -7,7 +7,7 @@
 </head>
 <body>
     
-    for loop m string oppgave
+    <h1 style= color:purple;> for loop m string oppgave </h1>
     
     <div id="letters"></div>
     <input id="userText" onchange="countVocals()" placeholder="skriv tekst her">
@@ -44,6 +44,8 @@ function countVocals(){
     
     }
 
+
+
     let output = `
         a: ${aCounter}   <br>
         e: ${eCounter}   <br>
@@ -58,8 +60,19 @@ function countVocals(){
     document.getElementById("letters").innerHTML = output;
 
 } 
-    console.log()
-    // function 
+ // trenger litt arbeid her
+    function reverserTekst() {
+        let tekst = document.getElementById("userText").value;
+        let reversert = "";
+        
+        for (let i = tekst.length - 1; i >= 0; i--) {
+            reversert += tekst[i];
+  }
+ console.log("Reversert tekst:", reversert);
+  let output = `
+  document.getElementById("letters").innerHTML = output;
+  `
+}
 </script>
 
 </body>
@@ -67,10 +80,10 @@ function countVocals(){
 
 <!--
 Lag en funksjon som teller opp antall vokaler i en string ved hjelp av 
-en for-løkke
+en for-løkke (X)
 Vokaler: a, e, i, o, u, y, æ, ø, å
 Bruk en variabel for hver av vokalene feks let aCounter  = 0 som plusses 
-oppover dersom du finner bokstaven i tekststringen
+oppover dersom du finner bokstaven i tekststringen (X)
 
 ikke glem
 CTRL + K + U
