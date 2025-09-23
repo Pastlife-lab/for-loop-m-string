@@ -1,13 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en"> 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>loop m string</title>
 </head>
 <body>
-        
+    
+    for loop m string oppgave
+    
+    <div id="letters"></div>
+    <input id="userText" onchange="countVocals()" placeholder="skriv tekst her">
+
+
 <script>
+    
+
 function countVocals(){
     let text = document.getElementById("userText").value; 
 
@@ -22,37 +30,54 @@ function countVocals(){
     let øCounter  = 0;
     let åCounter  = 0;
 
-    for (let i = 0; i <text.lenght; i++) {
-        let letter = text[i];
-        if (letter === 'a') aCounter++;
-        else if (letter === 'e') eCounter
-        else if (letter === 'i') iCounter
-        else if (letter === 'o') oCounter
-        else if (letter === 'u') uCounter
-        else if (letter === 'y') yCounter
-        else if (letter === 'æ') æCounter
-        else if (letter === 'ø') øCounter
-        else if (letter === 'å') åCounter
+    for (let i = 0; i <text.length; i++) {
+        let letter = text[i].toLowerCase(); 
+        if (letter === 'a') aCounter++
+        else if (letter === 'e' ) eCounter++
+        else if (letter === 'i' ) iCounter++
+        else if (letter === 'o' ) oCounter++
+        else if (letter === 'u' ) uCounter++
+        else if (letter === 'y' ) yCounter++
+        else if (letter === 'æ' ) æCounter++
+        else if (letter === 'ø' ) øCounter++
+        else if (letter === 'å' ) åCounter++
     
     }
 
     let output = `
-        a: ${aCounter}  = 0;
-        e: ${eCounter}  = 0;
-        i: ${iCounter}  = 0;
-        o: ${oCounter}  = 0;
-        u: ${uCounter}  = 0;
-        y: ${yCounter}  = 0;
-        æ: ${æCounter}  = 0;
-        ø: ${øCounter}  = 0;
-        å: ${åCounter}  = 0;
+        a: ${aCounter}   <br>
+        e: ${eCounter}   <br>
+        i: ${iCounter}   <br>
+        o: ${oCounter}   <br>
+        u: ${uCounter}   <br>
+        y: ${yCounter}   <br>
+        æ: ${æCounter}   <br>
+        ø: ${øCounter}   <br>
+        å: ${åCounter}   <br>
     `;
-    document.getElementById("letters")innerHTML = output;
+    document.getElementById("letters").innerHTML = output;
 
-}
-
-    function
+} 
+    console.log()
+    // function 
 </script>
 
 </body>
-</html>
+</html>  
+
+<!--
+Lag en funksjon som teller opp antall vokaler i en string ved hjelp av 
+en for-løkke
+Vokaler: a, e, i, o, u, y, æ, ø, å
+Bruk en variabel for hver av vokalene feks let aCounter  = 0 som plusses 
+oppover dersom du finner bokstaven i tekststringen
+
+ikke glem
+CTRL + K + U
+CTRL + K + O
+
+
+Oppgave:
+Lag en funksjon som tar input fra brukeren og reverserer teksten ved hjelp 
+av en for-løkke
+-->
