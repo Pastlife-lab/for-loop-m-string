@@ -7,18 +7,23 @@
 </head>
 <body>
     
-    <h1 style= color:purple;> for loop m string oppgave </h1>
+    <h1 style="color:purple;">For-loop med string oppgave</h1>
     
     <div id="letters"></div>
     <input id="userText" onchange="countVocals()" placeholder="skriv tekst her">
-
+    <button onclick="countVocals()">Tell vokaler</button>
+    <button onclick="reverserTekst()">Reverser tekst</button>
 
 <script>
-    
+function updateView(originalText, result) {
+    document.getElementById("letters").innerHTML = `
+        <strong>Original tekst:</strong> ${originalText} <br><br>
+        ${result}
+    `;
+}
 
-function countVocals(){
+function countVocals() {
     let text = document.getElementById("userText").value; 
-
 
     let aCounter  = 0;
     let eCounter  = 0;
@@ -30,23 +35,20 @@ function countVocals(){
     let øCounter  = 0;
     let åCounter  = 0;
 
-    for (let i = 0; i <text.length; i++) {
+    for (let i = 0; i < text.length; i++) {
         let letter = text[i].toLowerCase(); 
-        if (letter === 'a') aCounter++
-        else if (letter === 'e' ) eCounter++
-        else if (letter === 'i' ) iCounter++
-        else if (letter === 'o' ) oCounter++
-        else if (letter === 'u' ) uCounter++
-        else if (letter === 'y' ) yCounter++
-        else if (letter === 'æ' ) æCounter++
-        else if (letter === 'ø' ) øCounter++
-        else if (letter === 'å' ) åCounter++
-    
+        if (letter === 'a') aCounter++;
+        else if (letter === 'e') eCounter++;
+        else if (letter === 'i') iCounter++;
+        else if (letter === 'o') oCounter++;
+        else if (letter === 'u') uCounter++;
+        else if (letter === 'y') yCounter++;
+        else if (letter === 'æ') æCounter++;
+        else if (letter === 'ø') øCounter++;
+        else if (letter === 'å') åCounter++;
     }
 
-
-
-    let output = `
+    let result = `
         a: ${aCounter}   <br>
         e: ${eCounter}   <br>
         i: ${iCounter}   <br>
@@ -57,21 +59,19 @@ function countVocals(){
         ø: ${øCounter}   <br>
         å: ${åCounter}   <br>
     `;
-    document.getElementById("letters").innerHTML = output;
-
+    updateView(text, result);
 } 
- // trenger litt arbeid her
-    function reverserTekst() {
-        let tekst = document.getElementById("userText").value;
-        let reversert = "";
-        
-        for (let i = tekst.length - 1; i >= 0; i--) {
-            reversert += tekst[i];
-  }
- console.log("Reversert tekst:", reversert);
-  let output = `
-  document.getElementById("letters").innerHTML = output;
-  `
+
+function reverserTekst() {
+    let tekst = document.getElementById("userText").value;
+    let reversert = "";
+    
+    for (let i = tekst.length - 1; i >= 0; i--) {
+        reversert += tekst[i];
+    }
+
+    let result = "Reversert tekst: " + reversert;
+    updateView(tekst, result);
 }
 </script>
 
